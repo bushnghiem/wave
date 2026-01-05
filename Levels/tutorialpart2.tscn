@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b4ax82kprtbgt"]
+[gd_scene load_steps=8 format=3 uid="uid://b4ax82kprtbgt"]
 
 [ext_resource type="Script" uid="uid://cj08o0mcid4qg" path="res://Levels/tutorialpart_2.gd" id="1_qlyf5"]
 [ext_resource type="Texture2D" uid="uid://bwse6ekg8mujt" path="res://2Dart/Lvl3_Background.png" id="2_27sdd"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cieksaiwnxopg" path="res://cam.gd" id="3_tfr0p"]
 [ext_resource type="Script" uid="uid://bsdgfw2p4vnmf" path="res://background.gd" id="3_uxgvk"]
 [ext_resource type="PackedScene" uid="uid://chck1raxgdtxp" path="res://particle.tscn" id="4_iv87i"]
+[ext_resource type="Texture2D" uid="uid://d4ftsqo0anivd" path="res://2Dart/dario-bronnimann-hNQwIirOseE-unsplash.jpg" id="7_uxgvk"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_qlyf5")
@@ -30,6 +31,21 @@ script = ExtResource("3_tfr0p")
 [node name="Particle" parent="." instance=ExtResource("4_iv87i")]
 position = Vector2(250, 0)
 type = 1
+current_particle = 3
+
+[node name="LineOne" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(1, 1, 1, 0.49803922)
+position = Vector2(250, 0)
+scale = Vector2(0.005, 1)
+texture = ExtResource("7_uxgvk")
+
+[node name="LineTwo" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(1, 1, 1, 0.49803922)
+position = Vector2(-250, 0)
+scale = Vector2(0.005, 1)
+texture = ExtResource("7_uxgvk")
 
 [connection signal="good" from="Rhythm" to="Particle" method="good"]
 [connection signal="mistake" from="Rhythm" to="Particle" method="mistake"]

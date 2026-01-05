@@ -13,9 +13,17 @@ var visibility_rect = Rect2(-5800, -3300, 11600, 6600)
 @export var type = 0
 @export var x_offset = 0
 var y_speed = -500
+@export var current_particle = 1
+var missed = false
 
 func _ready() -> void:
-	$GPUParticles2D.set_visibility_rect(Rect2(-5800, -3300, 11600, 6600))
+	$GPUParticles2D1.set_visibility_rect(Rect2(-5800, -3300, 11600, 6600))
+	$GPUParticles2D2.set_visibility_rect(Rect2(-5800, -3300, 11600, 6600))
+	$GPUParticles2D3.set_visibility_rect(Rect2(-5800, -3300, 11600, 6600))
+
+	$GPUParticles2D1.process_material.color = Color.GREEN
+	$GPUParticles2D2.process_material.color = Color.BLUE
+	$GPUParticles2D3.process_material.color = Color.RED
 
 func _process(delta: float) -> void:
 	#print("position: " + str(global_position.x) + " time: " + str(time_counter4))
@@ -129,8 +137,10 @@ func swap_to_fast_right():
 func mistake():
 	$Mistake.play()
 	$Sprite2D.modulate = Color(1, 0, 0)
-	$GPUParticles2D.emitting = false
+	var particle = get_node("GPUParticles2D" + str(current_particle))
+	particle.emitting = false
 	$AnimationPlayer.play("mistake")
+	missed = true
 	$ColorReset.start()
 
 func perfect():
@@ -147,8 +157,19 @@ func good():
 func _on_color_reset_timeout() -> void:
 	$Sprite2D.modulate = Color(1, 1, 1)
 	$AnimationPlayer.play("RESET")
-	if !$GPUParticles2D.emitting:
-		$GPUParticles2D.emitting = true
+	missed = false
+	var particle = get_node("GPUParticles2D" + str(current_particle))
+	if !particle.emitting:
+		particle.emitting = true
+
+func change_particle(value):
+	var particle = get_node("GPUParticles2D" + str(current_particle))
+	particle.emitting = false
+	current_particle = value
+	particle = get_node("GPUParticles2D" + str(current_particle))
+	if (!missed):
+		particle.emitting = true
+	
 
 
 func _on_tutorial_rhythm_pressed_correct() -> void:

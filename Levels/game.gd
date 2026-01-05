@@ -11,6 +11,8 @@ func _ready() -> void:
 	$Song.play()
 
 func _process(delta: float) -> void:
+	$LineOne.global_position.y += y_speed*delta
+	$LineTwo.global_position.y += y_speed*delta
 	$Blackout.global_position.y += y_speed*delta
 	#print($Blackout.self_modulate.a)
 	if clear_screen:
@@ -69,3 +71,40 @@ func _on_spin_start_timeout() -> void:
 
 func _on_zoom_out_timer_timeout() -> void:
 	zoom_out()
+
+func change_all_particle(value):
+	$Particle.change_particle(value)
+	$Particle2.change_particle(value)
+	$Particle3.change_particle(value)
+	$Particle4.change_particle(value)
+	$Particle5.change_particle(value)
+	$Particle6.change_particle(value)
+	$Particle7.change_particle(value)
+	$Particle8.change_particle(value)
+	$Particle9.change_particle(value)
+	
+
+func _on_rhythm_faster() -> void:
+	$AnimationPlayer.play("Faster")
+	#change_all_particle(3)
+
+
+func _on_rhythm_slower() -> void:
+	$AnimationPlayer.play("Slower")
+	#change_all_particle(1)
+
+
+func _on_rhythm_fast() -> void:
+	change_all_particle(2)
+
+
+func _on_rhythm_slow() -> void:
+	change_all_particle(2)
+
+
+func _on_rhythm_normal_fast() -> void:
+	change_all_particle(3)
+
+
+func _on_rhythm_normal_slow() -> void:
+	change_all_particle(1)
