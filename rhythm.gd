@@ -7,6 +7,12 @@ signal left
 signal right
 signal end
 signal end_of_tutorial
+signal fast
+signal faster
+signal slower
+signal slow
+signal normal_slow
+signal normal_fast
 signal swap_to_fast_left
 signal swap_to_norm_left
 signal swap_to_fast_right
@@ -44,6 +50,7 @@ const short_note_length = 0.5
 const press_window = 0.2
 const perfect_window = 0.1
 @export var end_screen_delay = 4.0
+var gonna_change = false
 
 var curse_message = "WHAT A \nHORRIBLE \nNIGHT TO \nHAVE A \nCURSE"
 
@@ -215,6 +222,28 @@ func quit_button():
 	get_tree().change_scene_to_file("res://Levels/title_screen.tscn")
 
 func _process(delta: float) -> void:
+	var current_note
+	var next_note
+	current_note = timeline[current_note_index]
+	if (current_note != "end"):
+		next_note = timeline[current_note_index+1]
+	else:
+		next_note = "end"
+	#print("Currnet note: " + current_note + " Next note: " + next_note)
+	if (current_note != next_note):
+		if (current_note == "normal"):
+			#print("faster")
+			fast.emit()
+			#gonna_change = true
+		elif (current_note == "short"):
+			#print("slower")
+			slow.emit()
+			#gonna_change = true
+	elif (current_note == next_note):
+		if (current_note == "normal"):
+			normal_slow.emit()
+		elif (current_note == "short"):
+			normal_fast.emit()
 	#print(clock)
 	clock += delta
 	if (clock > (note_press_time - press_window)) and (clock < (note_press_time + press_window)):
@@ -288,6 +317,7 @@ func add_notes(new_notes, type):
 				note_holder1 = timeline[current_note_index]
 				note_holder2 = timeline[current_note_index + 1]
 				if (note_holder1 == "normal" and note_holder2 == "short"):
+					faster.emit()
 					$Faster.play()
 					if press_left:
 						#print("press_left is true right now, thus you will press left and should swap to fast right")
@@ -330,6 +360,7 @@ func add_notes(new_notes, type):
 				note_holder1 = timeline[current_note_index]
 				note_holder2 = timeline[current_note_index+1]
 				if (note_holder1 == "short" and note_holder2 == "normal"):
+					slower.emit()
 					$Slower.play()
 					if press_left:
 						#print("press_left is true right now, thus you will press left and should swap to normal right")
